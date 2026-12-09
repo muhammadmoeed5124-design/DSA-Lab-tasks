@@ -1,0 +1,49 @@
+#include <iostream>
+#include <string>
+#include <stack>
+#include <list>
+using namespace std;
+
+int main() {
+    string sap;
+    cout << "Enter SAP ID: ";
+    cin >> sap;
+
+    string odd = "";
+    for (int i = 0; i < sap.length(); i++) {
+        if (isdigit(sap[i]) && (sap[i] - '0') % 2 != 0) {
+            odd += sap[i];
+        }
+    }
+
+    cout << "Odd digits: " << odd << endl;
+
+    string rev = "";
+    for (int i = odd.length() - 1; i >= 0; i--) {
+        rev += odd[i];
+    }
+
+    cout << "Reversed odd digits: " << rev << endl;
+
+    stack<int, list<int> > st;
+    for (int i = 0; i < rev.length(); i++) {
+        st.push(rev[i] - '0');
+    }
+
+    if (!st.empty() && st.top() > 5) {
+        cout << "Popped: " << st.top() << endl;
+        st.pop();
+    } else if (!st.empty()) {
+        cout << "Top element " << st.top() << " is not greater than 5, no pop" << endl;
+    }
+
+    cout << "Remaining stack (top to bottom): ";
+    stack<int, list<int> > temp = st;
+    while (!temp.empty()) {
+        cout << temp.top() << " ";
+        temp.pop();
+    }
+    cout << endl;
+
+    return 0;
+}

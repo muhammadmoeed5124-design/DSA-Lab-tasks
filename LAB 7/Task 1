@@ -1,0 +1,55 @@
+#include &lt;iostream&gt;
+using namespace std;
+class Node {
+public:
+int data;
+Node *next;
+Node() {
+data = 0;
+
+next = NULL;
+}
+Node(int data) {
+this-&gt;data = data;
+this-&gt;next = NULL;
+}
+};
+class Linkedlist {
+Node *head;
+public:
+Linkedlist() {
+head = NULL;
+}
+void insertAtHead(int data) {
+Node *newNode = new Node(data);
+if (head == NULL) {
+head = newNode;
+return;
+}
+newNode-&gt;next = this-&gt;head;
+this-&gt;head = newNode;
+}
+void print() {
+Node *temp = head;
+if (head == NULL) {
+cout &lt;&lt; &quot;List empty&quot; &lt;&lt; endl;
+return;
+}
+while (temp != NULL) {
+cout &lt;&lt; temp-&gt;data &lt;&lt; &quot; &quot;;
+temp = temp-&gt;next;
+}
+}
+};
+
+int main() {
+Linkedlist list;
+list.insertAtHead(4);
+list.insertAtHead(3);
+list.insertAtHead(2);
+list.insertAtHead(1);
+cout &lt;&lt; &quot;Elements of the list are: &quot;;
+list.print();
+cout &lt;&lt; endl;
+return 0;
+}

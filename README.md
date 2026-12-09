@@ -72,7 +72,7 @@ program.exe
 
 ## Author
 
-**Your Name**
+**Muhammad Moeed**
 Computer Systems Student | Embedded Systems and Digital Design
 GitHub: [your-username](https://github.com/your-username)
 

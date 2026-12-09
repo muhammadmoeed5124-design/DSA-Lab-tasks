@@ -1,0 +1,213 @@
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* prev;
+    Node* next;
+};
+
+Node* head = NULL;
+
+Node* createNode(int value) {
+    Node* newNode = new Node;
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = NULL;
+    return newNode;
+}
+
+void insertAtFront(int value) {
+    Node* newNode = createNode(value);
+    if (head != NULL) {
+        newNode->next = head;
+        head->prev = newNode;
+    }
+    head = newNode;
+}
+
+void insertAtEnd(int value) {
+    Node* newNode = createNode(value);
+    if (head == NULL) {
+        head = newNode;
+        return;
+    }
+    Node* temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    temp->next = newNode;
+    newNode->prev = temp;
+}
+
+void insertAtPosition(int value, int pos) {
+    if (pos <= 1 || head == NULL) {
+        insertAtFront(value);
+        return;
+    }
+    Node* temp = head;
+    for (int i = 1; i < pos - 1 && temp->next != NULL; i++) {
+        temp = temp->next;
+    }
+    Node* newNode = createNode(value);
+    newNode->next = temp->next;
+    newNode->prev = temp;
+    if (temp->next != NULL) {
+        temp->next->prev = newNode;
+    }
+    temp->next = newNode;
+}
+
+void deleteFront() {
+    if (head == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+    Node* temp = head;
+    head = head->next;
+    if (head != NULL) {
+        head->prev = NULL;
+    }
+    cout << "Deleted " << temp->data << endl;
+    delete temp;
+}
+
+void deleteEnd() {
+    if (head == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+    Node* temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    if (temp->prev != NULL) {
+        temp->prev->next = NULL;
+    } else {
+        head = NULL;
+    }
+    cout << "Deleted " << temp->data << endl;
+    delete temp;
+}
+
+void deleteByValue(int value) {
+    Node* temp = head;
+    while (temp != NULL && temp->data != value) {
+        temp = temp->next;
+    }
+    if (temp == NULL) {
+        cout << "Value not found" << endl;
+        return;
+    }
+    if (temp->prev != NULL) {
+        temp->prev->next = temp->next;
+    } else {
+        head = temp->next;
+    }
+    if (temp->next != NULL) {
+        temp->next->prev = temp->prev;
+    }
+    cout << "Deleted " << temp->data << endl;
+    delete temp;
+}
+
+void displayForward() {
+    if (head == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+    Node* temp = head;
+    cout << "NULL <-> ";
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->next;
+    }
+    cout << "NULL" << endl;
+}
+
+void displayBackward() {
+    if (head == NULL) {
+        cout << "List is empty" << endl;
+        return;
+    }
+    Node* temp = head;
+    while (temp->next != NULL) {
+        temp = temp->next;
+    }
+    cout << "NULL <-> ";
+    while (temp != NULL) {
+        cout << temp->data << " <-> ";
+        temp = temp->prev;
+    }
+    cout << "NULL" << endl;
+}
+
+int main() {
+    int sap[] = {2, 4, 1, 7, 3, 5, 8, 6};
+    int n = sizeof(sap) / sizeof(sap[0]);
+
+    for (int i = 0; i < n; i++) {
+        insertAtEnd(sap[i]);
+    }
+
+    cout << "List created from SAP ID digits:" << endl;
+    displayForward();
+
+    int choice, value, pos;
+    do {
+        cout << endl;
+        cout << "1. Insert at front" << endl;
+        cout << "2. Insert at end" << endl;
+        cout << "3. Insert at position" << endl;
+        cout << "4. Delete from front" << endl;
+        cout << "5. Delete from end" << endl;
+        cout << "6. Delete by value" << endl;
+        cout << "7. Display forward" << endl;
+        cout << "8. Display backward" << endl;
+        cout << "0. Exit" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                cout << "Enter value: ";
+                cin >> value;
+                insertAtFront(value);
+                break;
+            case 2:
+                cout << "Enter value: ";
+                cin >> value;
+                insertAtEnd(value);
+                break;
+            case 3:
+                cout << "Enter value and position: ";
+                cin >> value >> pos;
+                insertAtPosition(value, pos);
+                break;
+            case 4:
+                deleteFront();
+                break;
+            case 5:
+                deleteEnd();
+                break;
+            case 6:
+                cout << "Enter value to delete: ";
+                cin >> value;
+                deleteByValue(value);
+                break;
+            case 7:
+                displayForward();
+                break;
+            case 8:
+                displayBackward();
+                break;
+            case 0:
+                cout << "Exiting" << endl;
+                break;
+            default:
+                cout << "Invalid choice" << endl;
+        }
+    } while (choice != 0);
+
+    return 0;
+}

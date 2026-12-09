@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+#include <stack>
+#include <queue>
+#include <list>
+using namespace std;
+
+int main() {
+    string str;
+    cout << "Enter a word or number: ";
+    cin >> str;
+
+    stack<char, list<char> > st;
+    queue<char, list<char> > q;
+
+    for (int i = 0; i < str.length(); i++) {
+        st.push(str[i]);
+        q.push(str[i]);
+    }
+
+    bool isPalindrome = true;
+    while (!st.empty() && !q.empty()) {
+        if (st.top() != q.front()) {
+            isPalindrome = false;
+            break;
+        }
+        st.pop();
+        q.pop();
+    }
+
+    if (isPalindrome) {
+        cout << "Palindrome" << endl;
+    } else {
+        cout << "Not a Palindrome" << endl;
+    }
+
+    return 0;
+}
